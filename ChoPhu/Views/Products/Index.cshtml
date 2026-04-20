@@ -1,0 +1,66 @@
+﻿ //sửa
+@model ChoPhu.Models.PageView
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+//sửa
+<form method="get">
+    Tim kiem
+    <input type="text" name="searchName" />
+    <button typeof="submit">Tim</button>
+</form>
+<table class="table">
+    <thead>
+        <tr>
+            //sửa
+            <th>
+              <a asp-action="Index" asp-route-sortOrder="@(ViewBag.currentSort =="name_desc"?" ":"name_desc")"
+              asp-route-searchName="@Context.Request.Query["searchName"]">ProductName</a>
+            </th>
+         //sửa
+            <th>CategoryName</th>
+        </tr>
+    </thead>
+    <tbody>
+        //sửa
+@foreach (var item in Model.viewModels) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.ProductName)
+            </td>
+             //sửa
+            <td>
+                @Html.DisplayFor(modelItem => item.CategoryName)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.ProductId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.ProductId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.ProductId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+//thêm
+<div>
+    <p>Trang @Model.currentPage</p>
+    @if (Model.currentPage > 1)
+    {
+        <a asp-action="Index" asp-route-pageNumber="@(Model.currentPage-1)"
+        asp-route-sortOrder="@ViewBag.currentSort"
+        asp-route-search="@Context.Request.Query["searchname"]">Trang truoc</a>
+    }
+    @if (Model.currentPage < Model.totalPages)
+    {
+        <a asp-action="Index" asp-route-pageNumber="@(Model.currentPage + 1)"
+           asp-route-sortOrder="@ViewBag.currentSort"
+           asp-route-search="@Context.Request.Query["searchname"]">Trang sau</a>
+    }
+</div>
